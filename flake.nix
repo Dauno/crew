@@ -3,9 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/7c8764b7c7b09b34f632464276218ef9090eaa11";
-    nixpkgs-claude.url = "github:NixOS/nixpkgs/ba8d42c626aa88e47958d7e2e9ea8afb82fdc3ae";
-    nixpkgs-codex.url = "github:NixOS/nixpkgs/ba8d42c626aa88e47958d7e2e9ea8afb82fdc3ae";
-    nixpkgs-pi.url = "github:NixOS/nixpkgs/ba8d42c626aa88e47958d7e2e9ea8afb82fdc3ae";
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/46f08df550251a3c0ba75ddf2e75eef73ca147de";
+    nixpkgs-codex.url = "github:NixOS/nixpkgs/46f08df550251a3c0ba75ddf2e75eef73ca147de";
+    nixpkgs-pi.url = "github:NixOS/nixpkgs/46f08df550251a3c0ba75ddf2e75eef73ca147de";
   };
 
   outputs = inputs@{
