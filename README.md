@@ -177,6 +177,26 @@ nix develop -c bash tests/live/nodes_live.sh
 nix develop -c bash tests/live/messaging_live.sh
 ```
 
+Test a compiled package against all three real CLIs with:
+
+```sh
+nix run .#compat -- /path/to/compiled-crew
+```
+
+This test uses a hidden Kitty and temporary crew data. It uses the real HOME
+for CLI credentials and may incur model usage. It defaults to Claude Haiku,
+Codex and Pi `gpt-6-luna`, and low effort. Use `--cli pi`, `--timeout 90`,
+`--model-claude`, `--model-codex`, `--model-pi`, or `--effort` to override
+these settings. Workers start in the invoking directory. Use `--cwd` to
+select another directory. A trust dialog produces an inconclusive result.
+The test never answers trust dialogs.
+
+The CLIs may write new session logs under the real HOME. Existing sessions,
+mailboxes and Kitty windows are not used. Only all-OK results exit
+successfully. Inconclusive results include authentication and usage limits.
+Failure diagnostics may contain private screen content and remain in a
+temporary directory.
+
 The messaging smoke starts Claude with Haiku and the configured provider.
 It can incur model usage. It never starts a paid Codex or Pi turn.
 The default development shell supplies the tools for live tests. They require
