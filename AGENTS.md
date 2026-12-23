@@ -284,6 +284,8 @@ replaces it.
 ## Verification
 
 Run `nix flake check` for unit tests and `shellcheck`.
+Run `nix run .#compat -- /path/to/compiled-crew` for real CLI compatibility.
+It uses model credits and requires a desktop Kitty session and credentials.
 Unit tests use fake CLIs and a temporary `HOME`.
 They unset `HYPRLAND_INSTANCE_SIGNATURE` and `XDG_RUNTIME_DIR`.
 They must not depend on Linux-only paths.
@@ -346,6 +348,8 @@ Open a pull request only when the human asks.
 - Give each PR one purpose. Split unrelated changes into separate PRs.
 - Write the title like a commit subject: `type(scope): summary`.
 - Run `nix flake check` before you open the PR.
+- CLI version update PRs require an all-OK compatibility run in `## Checks`
+  before merge.
 - Write the body with these sections:
   - `## Summary`: a short list of what changed and why.
   - `## Checks`: each command you ran and its observed result.

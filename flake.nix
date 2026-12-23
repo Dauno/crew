@@ -105,7 +105,20 @@
               find skills -type f -path '*/scripts/*.sh' \
                 -print 2>/dev/null
             )
-            shellcheck bin/crew bin/crew-nodes "''${shell_scripts[@]}"
+            shellcheck bin/crew bin/crew-nodes tests/live/compat_live.sh \
+              "''${shell_scripts[@]}"
+            touch "$out"
+          '';
+          compat = pkgs.writeShellScriptBin "crew-compat" ''
+            export PATH="${pkgs.lib.makeBinPath runtimeInputs}:$PATH"
+            exec ${pkgs.bash}/bin/bash ${self}/tests/live/compat_live.sh "$@"
+          '';
+          versionCheck = pkgs.runCommand "crew-versions-check" { } ''
+            test -x ${crew}/bin/crew
+            test -x ${crew}/bin/crew-nodes
+            ${claudeCode}/bin/claude --version
+            ${codex}/bin/codex --version
+            ${piPkgs.pi-coding-agent}/bin/pi --version
             touch "$out"
           '';
           certStoreCheck = pkgs.runCommand "claude-cert-store-check" { } ''
@@ -120,10 +133,16 @@
           packages.crew = crew;
           checks.launcher = launcherCheck;
           checks.claude-cert-store = certStoreCheck;
+          checks.versions = versionCheck;
+          apps.compat = {
+            type = "app";
+            program = "${compat}/bin/crew-compat";
+          };
         };
     in
     {
       packages = forAllSystems (system: (packagesFor system).packages);
+      apps = forAllSystems (system: (packagesFor system).apps);
       checks = forAllSystems (system: (packagesFor system).checks);
       devShells = forAllSystems (system:
         let
