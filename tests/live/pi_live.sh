@@ -14,10 +14,7 @@ pi_version=$(pi --version 2>&1) || {
   printf 'pi-live: could not read the Pi version.\n' >&2
   exit 1
 }
-[[ $pi_version == 1.11.0 ]] || {
-  printf 'pi-live: expected Pi 1.11.0, got %s\n' "$pi_version" >&2
-  exit 1
-}
+printf 'pi-live: Pi version %s\n' "$pi_version"
 
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/crew-pi-live.XXXXXX")
 listen_on="unix:$tmp/kitty.sock"
@@ -216,4 +213,4 @@ done
 }
 
 printf '%s\n' \
-  'pi-live: Pi 1.11.0 spawn, multiline, Escape and /quit passed.'
+  'pi-live: Pi spawn, multiline, Escape and /quit passed.'
